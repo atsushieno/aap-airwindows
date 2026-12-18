@@ -204,7 +204,6 @@ void aap_airwindows_process(
                 break;
             }
             case AAP_CONTENT_TYPE_UNDEFINED:
-            case AAP_CONTENT_TYPE_MIDI:
                 break;
         }
     }
