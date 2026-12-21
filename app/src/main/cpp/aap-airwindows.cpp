@@ -4,6 +4,7 @@
 #include <aap/ext/presets.h>
 #include <aap/ext/plugin-info.h>
 #include <aap/ext/midi.h>
+#include <aap/ext/offline-rendering.h>
 #include "AirwinRegistry.h"
 #include "cmidi2.h"
 
@@ -124,6 +125,20 @@ aap_state_extension_t state_ext{
     aap_airwindows_set_state
 };
 
+aap_offline_rendering_result_t aap_airwindows_set_offline_mode(aap_offline_rendering_extension_t*, AndroidAudioPlugin*, aap_offline_rendering_mode_t) {
+    return AAP_OFFLINE_RENDERING_RESULT_OK;
+}
+
+bool aap_airwindows_is_realtime_processing_required(aap_offline_rendering_extension_t*, AndroidAudioPlugin*) {
+    return false;
+}
+
+aap_offline_rendering_extension_t offline_rendering_ext{
+    nullptr,
+    aap_airwindows_set_offline_mode,
+    aap_airwindows_is_realtime_processing_required
+};
+
 //----
 
 void aap_airwindows_prepare(
@@ -218,6 +233,9 @@ void* aap_airwindows_get_extension(
     }
     if (strcmp(uri, AAP_STATE_EXTENSION_URI) == 0) {
         return &state_ext;
+    }
+    if (strcmp(uri, AAP_OFFLINE_RENDERING_EXTENSION_URI) == 0) {
+        return &offline_rendering_ext;
     }
     return nullptr;
 }
